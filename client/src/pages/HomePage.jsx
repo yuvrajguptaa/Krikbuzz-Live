@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { ArrowRight, Radio, Zap, Trophy, Bot, ShieldCheck, Activity } from 'lucide-react';
 import { matchApi } from '../services/api';
 import { TeamCrest } from '../components/TeamCrest';
@@ -7,6 +8,7 @@ import { BallBadge } from '../components/BallBadge';
 import { RealLiveScoresCard } from '../components/RealLiveScoresCard';
 
 export function HomePage() {
+  const { user } = useSelector((s) => s.auth);
   const [match, setMatch] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -74,12 +76,27 @@ export function HomePage() {
               Watch Live Match
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              to="/signup"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-emerald-500/50 transition-colors"
-            >
-              Join Free
-            </Link>
+            {user ? (
+              user.role === 'admin' ? (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-emerald-500/50 transition-colors"
+                >
+                  Admin Ops
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                  Signed in as {user.name}
+                </span>
+              )
+            ) : (
+              <Link
+                to="/signup"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-emerald-500/50 transition-colors"
+              >
+                Join Free
+              </Link>
+            )}
           </div>
         </div>
 

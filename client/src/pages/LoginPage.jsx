@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { LogIn, AlertCircle } from 'lucide-react';
 import { loginThunk, clearAuthError } from '../redux/authSlice';
@@ -9,10 +9,14 @@ export function LoginPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { loading, error } = useSelector((s) => s.auth);
+  const { user, token, loading, error } = useSelector((s) => s.auth);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  if (user && token) {
+    return <Navigate to="/match/demo" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { UserPlus, AlertCircle } from 'lucide-react';
 import { signupThunk, clearAuthError } from '../redux/authSlice';
@@ -8,11 +8,15 @@ import { addToast } from '../redux/uiSlice';
 export function SignupPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading, error } = useSelector((s) => s.auth);
+  const { user, token, loading, error } = useSelector((s) => s.auth);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  if (user && token) {
+    return <Navigate to="/match/demo" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
